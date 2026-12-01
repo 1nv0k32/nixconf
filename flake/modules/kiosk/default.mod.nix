@@ -10,25 +10,42 @@
       user = "kiosk";
       url = "http://ha.${config.networking.domain}";
       browser = pkgs.writeShellScript "kiosk-browser" ''
-        exec ${lib.getExe pkgs.chromium} \
-          --kiosk \
-          --ozone-platform=wayland \
-          --no-first-run \
-          --noerrdialogs \
-          --disable-infobars \
-          --disable-session-crashed-bubble \
-          --disable-features=Translate,TouchpadOverscrollHistoryNavigation \
-          --overscroll-history-navigation=0 \
-          --disable-pinch \
-          --password-store=basic \
-          --check-for-update-interval=31536000 \
-          ${url}
+        exec ${lib.getExe config.programs.firefox.finalPackage} --kiosk ${url}
       '';
     in
     {
       users.users.${user} = {
         isNormalUser = true;
         description = "Kiosk display";
+      };
+
+      programs.firefox = {
+        enable = true;
+        policies = {
+          DisableTelemetry = true;
+          DisableFirefoxStudies = true;
+          DisablePocket = true;
+          DontCheckDefaultBrowser = true;
+          OverrideFirstRunPage = "";
+          OverridePostUpdatePage = "";
+          UserMessaging = {
+            ExtensionRecommendations = false;
+            FeatureRecommendations = false;
+            SkipOnboarding = true;
+            MoreFromMozilla = false;
+          };
+        };
+        preferences = {
+          "browser.aboutwelcome.enabled" = false;
+          "browser.sessionstore.resume_from_crash" = false;
+          "browser.translations.automaticallyPopup" = false;
+          "datareporting.policy.dataSubmissionPolicyBypassNotification" = true;
+          # touch screen: no pinch zoom or swipe history navigation
+          "apz.allow_zooming" = false;
+          "apz.overscroll.enabled" = false;
+          "browser.gesture.swipe.left" = "";
+          "browser.gesture.swipe.right" = "";
+        };
       };
 
       services.cage = {
