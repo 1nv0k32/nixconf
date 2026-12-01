@@ -49,6 +49,7 @@ in
         nixosModules.media
         nixosModules.gitea
         nixosModules.tor
+        nixosModules.kiosk
         ./disko.nix
       ];
 
