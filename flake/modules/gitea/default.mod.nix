@@ -15,7 +15,7 @@
           server.HTTP_ADDR = http_address;
           server.HTTP_PORT = http_port;
           server.SSH_PORT = self.lib.server.sshPort;
-          server.DOMAIN = domain;
+          server.ROOT_URL = "http://${domain}/";
           webhook.ALLOWED_HOST_LIST = "*";
         };
       };

@@ -7,7 +7,7 @@
 }:
 let
   theme = import ../theme.nix { inherit pkgs; };
-  greetd = config.security.pam.services.greetd;
+  login = config.security.pam.services.login;
 in
 {
   services.displayManager.noctalia-greeter = {
@@ -27,17 +27,15 @@ in
         path = "${theme.cursor.package}/share/icons";
       };
       keyboard = theme.xkb;
-      auth.allow_empty_password = greetd.u2f.enable;
+      auth.allow_empty_password = login.u2f.enable;
     };
   };
 
-  security.pam.services.greetd = {
-    u2f.enable = config.security.pam.services.login.u2f.enable;
-    u2f.control = config.security.pam.services.login.u2f.control;
-    fprintAuth = config.services.fprintd.enable;
+  # greetd's PAM service is a substack of login, so greeter auth is tuned there.
+  security.pam.services.login = {
     # A supplied password should not wait for hardware authentication.
-    rules.auth.unix.order = lib.mkIf (greetd.u2f.control == "sufficient") (
-      greetd.rules.auth.u2f.order - 10
+    rules.auth.unix.order = lib.mkIf (login.u2f.control == "sufficient") (
+      login.rules.auth.u2f.order - 10
     );
     rules.auth.fprintd.settings = {
       timeout = 10;

@@ -14,10 +14,10 @@ url = "github:NixOS/nixpkgs/master"
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixos-26.05"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.nixpkgs-old]
-url = "github:NixOS/nixpkgs/nixos-25.11"
+url = "github:NixOS/nixpkgs/nixos-26.05"
 
 [inputs.nixpkgs-test]
 url = "github:1nv0k32/nixpkgs"
@@ -34,10 +34,10 @@ url = "github:denful/import-tree"
 url = "github:BirdeeHub/nix-wrapper-modules"
 
 [inputs.home-manager]
-url = "github:nix-community/home-manager/release-26.05"
+url = "github:nix-community/home-manager/release-26.11"
 
 [inputs.nixvim]
-url = "github:nix-community/nixvim/nixos-26.05"
+url = "github:nix-community/nixvim/nixos-26.11"
 
 [inputs.disko]
 url = "github:nix-community/disko/latest"
@@ -54,9 +54,6 @@ url     = "github:numtide/llm-agents.nix"
 follows = { nixpkgs = "nixpkgs-unstable" }
 
 # hardware
-[inputs.nixos-avf]
-url = "github:nix-community/nixos-avf"
-
 [inputs.nixos-mac]
 url = "github:nix-community/nixos-apple-silicon"
 

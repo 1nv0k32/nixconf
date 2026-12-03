@@ -10,16 +10,12 @@ let
   };
 in
 {
-  boot.initrd.systemd = {
-    enable = true;
-    settings.Manager = SYSTEMD_CONFIG;
-  };
+  boot.initrd.systemd.settings.Manager = SYSTEMD_CONFIG;
   systemd = {
     settings.Manager = SYSTEMD_CONFIG;
-    user.extraConfig = ''
-      [Manager]
-      DefaultTimeoutStartSec=30s
-      DefaultTimeoutStopSec=30s
-    '';
+    user.settings.Manager = {
+      DefaultTimeoutStartSec = 30;
+      DefaultTimeoutStopSec = 30;
+    };
   };
 }

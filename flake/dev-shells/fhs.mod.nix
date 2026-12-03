@@ -57,7 +57,10 @@
               freetype
               fontconfig
               glib
-              gtk2
+              # gtk2 is flagged for removal before 27.05; vivado still loads it
+              (gtk2.overrideAttrs (old: {
+                meta = removeAttrs old.meta [ "problems" ];
+              }))
               gtk3
               graphviz
             ]);

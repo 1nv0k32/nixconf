@@ -32,7 +32,7 @@ in
     };
     stateVersion = lib.mkOption {
       type = lib.types.str;
-      default = "26.05";
+      default = "26.11";
       description = "Default state version for host configurations.";
     };
     user = {
@@ -95,9 +95,6 @@ in
     };
     nyxmac = {
       modules = [ nixosModules.mac ];
-    };
-    nyxdroid = {
-      modules = [ nixosModules.avf ];
     };
     nyxwsl = {
       modules = [ nixosModules.wsl ];

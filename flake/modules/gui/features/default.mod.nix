@@ -46,7 +46,7 @@
       fonts = {
         packages = with pkgs; [
           ubuntu-classic
-          vazir-fonts
+          vazirmatn
           nerd-fonts.noto
         ];
         enableDefaultPackages = true;
