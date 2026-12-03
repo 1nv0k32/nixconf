@@ -46,6 +46,10 @@
       set -g status-right '#[fg=yellow]%Y/%m(%b)/%d %a %H:%M#[default]'
       set -g pane-border-lines double
 
+      set -s extended-keys on
+      set -s extended-keys-format csi-u
+      set -as terminal-features 'xterm*:extkeys'
+
       set-environment -g COLORTERM "truecolor"
     '';
   };
