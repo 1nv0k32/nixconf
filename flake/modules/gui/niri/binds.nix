@@ -14,8 +14,14 @@ let
     ++ args;
   };
 
-  volumeUp = msg [ "volume-up" ];
-  volumeDown = msg [ "volume-down" ];
+  volumeUp = msg [
+    "volume-up"
+    "1"
+  ];
+  volumeDown = msg [
+    "volume-down"
+    "1"
+  ];
   mute = msg [ "volume-mute" ];
   micMute = msg [ "mic-mute" ];
   brightness =
