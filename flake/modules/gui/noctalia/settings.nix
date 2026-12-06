@@ -68,7 +68,9 @@ in
 
   desktop_widgets = {
     enabled = true;
-    widget.clock = centeredClock;
+    widget.clock = centeredClock // {
+      settings.clock_style = "analog";
+    };
   };
 
   lockscreen_widgets = {
