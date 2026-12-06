@@ -1,4 +1,18 @@
 { config, theme }:
+let
+  centeredClock = {
+    type = "clock";
+    placement_width = 1920.0;
+    placement_height = 1080.0;
+    # cx/cy are scaled from the placement size to each monitor, so this stays centered.
+    cx = 960.0;
+    cy = 540.0;
+    settings = {
+      format = "{:%H:%M:%S}";
+      center_text = true;
+    };
+  };
+in
 {
   shell = {
     font_family = theme.font;
@@ -52,20 +66,14 @@
     allow_empty_password = config.security.pam.services.login.u2f.enable;
   };
 
+  desktop_widgets = {
+    enabled = true;
+    widget.clock = centeredClock;
+  };
+
   lockscreen_widgets = {
     enabled = true;
-    widget.clock = {
-      type = "clock";
-      placement_width = 1920.0;
-      placement_height = 1080.0;
-      # cx/cy are scaled from the placement size to each monitor, so this stays centered.
-      cx = 960.0;
-      cy = 540.0;
-      settings = {
-        format = "{:%H:%M:%S}";
-        center_text = true;
-      };
-    };
+    widget.clock = centeredClock;
   };
 
   idle = {
