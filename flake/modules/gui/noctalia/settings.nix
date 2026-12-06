@@ -69,6 +69,9 @@ in
   desktop_widgets = {
     enabled = true;
     widget.clock = centeredClock // {
+      # Logical pixels, not scaled by placement; the content is fitted to this box.
+      box_width = 300.0;
+      box_height = 300.0;
       settings.clock_style = "analog";
     };
   };
