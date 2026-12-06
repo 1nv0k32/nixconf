@@ -13,15 +13,12 @@ in
   services.displayManager.noctalia-greeter = {
     enable = true;
     package = pkgs.unstable.noctalia-greeter;
+    # The shell auto-syncs its palette, theme mode, font and monitor layout into sync.toml.
+    passwordless-sync-users = [ self.lib.user.name ];
+    # greeter.toml outranks sync.toml, so appearance keys stay unset here to let sync apply.
     settings = {
       session.default = "niri";
       user.default = self.lib.user.name;
-      appearance = {
-        inherit (theme.palette) scheme;
-        theme_mode = theme.palette.mode;
-        font_family = theme.font;
-        wallpaper.path = "color:${theme.background}";
-      };
       cursor = {
         inherit (theme.cursor) theme size;
         path = "${theme.cursor.package}/share/icons";

@@ -4,6 +4,8 @@
     font_family = theme.font;
     polkit_agent = true;
     telemetry_enabled = false;
+    # Match the bar's own glyph color (the default tint is on_surface_variant in dark mode).
+    app_icon_color = "on_surface";
     launch_apps_as_systemd_services = true;
     niri_overview_type_to_launch_enabled = true;
     panel = {
@@ -15,6 +17,7 @@
       open_near_click_wallpaper = true;
       open_near_click_session = true;
     };
+    greeter_sync.auto_sync = true;
     keyboard_layout.custom_labels = {
       "English (US)" = "EN";
       Persian = "FA";
@@ -39,6 +42,9 @@
 
   wallpaper.enabled = false;
 
+  # Approximate coordinates from the public IP (via api.noctalia.dev) for weather.
+  location.auto_locate = true;
+
   lockscreen = {
     enabled = true;
     transition = [ "fade" ];
@@ -52,8 +58,13 @@
       type = "clock";
       placement_width = 1920.0;
       placement_height = 1080.0;
+      # cx/cy are scaled from the placement size to each monitor, so this stays centered.
       cx = 960.0;
-      cy = 300.0;
+      cy = 540.0;
+      settings = {
+        format = "{:%H:%M:%S}";
+        center_text = true;
+      };
     };
   };
 
@@ -102,6 +113,8 @@
   };
 
   widget.network.show_label = false;
+
+  widget.tray.colorize_icons = true;
 
   bar.main = {
     position = "top";
