@@ -45,7 +45,11 @@ in
         };
         fprintd.enable = true;
         # Radeon 780M is gfx1103, which nixpkgs ROCm doesn't build kernels for; gfx1102 ones run on it.
-        ollama.rocmOverrideGfx = "11.0.2";
+        ollama = {
+          rocmOverrideGfx = "11.0.2";
+          # ollama skips iGPUs unless told otherwise; the 780M uses shared RAM (GTT) as VRAM.
+          environmentVariables.OLLAMA_IGPU_ENABLE = "1";
+        };
         udev.extraRules = ''
           ACTION=="change", SUBSYSTEM=="sound", KERNEL=="card*", ATTR{id}=="Generic_1", RUN+="${lib.getExe' pkgs.alsa-utils "alsactl"} init $attr{number}"
 
