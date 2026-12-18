@@ -35,6 +35,8 @@
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
           for bin in $out/bin/*; do
+            # sdrangel ships a non-executable .mcpb bundle in bin/
+            [ -f "$bin" ] && [ -x "$bin" ] || continue
             wrapProgram "$bin" \
               --set UHD_IMAGES_DIR "${cliWrapped}/share/uhd/images"
           done
