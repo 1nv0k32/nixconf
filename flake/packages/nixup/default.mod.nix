@@ -11,9 +11,10 @@
         sudo -n ${lib.getExe pkgs.nixos-rebuild} ${action} \
           --impure \
           --no-write-lock-file \
+          --refresh \
           --print-build-logs \
           --log-format internal-json \
-          --flake "git+${self.lib.remote}" \
+          --flake "${self.lib.remote}" \
           2>&1 | ${rom}
       '';
     in
@@ -33,9 +34,10 @@
             [ $# -eq 2 ] || { echo "usage: nixup [--target HOST]" >&2; exit 1; }
             PATH="${lib.makeBinPath [ pkgs.nix ]}:$PATH" \
               ${rom} build \
-              "git+${self.lib.remote}#nixosConfigurations.$2.config.system.build.toplevel" \
+              "${self.lib.remote}#nixosConfigurations.$2.config.system.build.toplevel" \
               -- \
               --no-write-lock-file \
+              --refresh \
               --print-build-logs \
               --no-link
             ;;

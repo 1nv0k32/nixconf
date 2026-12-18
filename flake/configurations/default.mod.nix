@@ -27,7 +27,7 @@ in
   options.flake.lib = {
     remote = lib.mkOption {
       type = lib.types.str;
-      default = "https://codeberg.org/1nv0k32/nixconf";
+      default = "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz";
       description = "Remote flake URL used by the host management scripts.";
     };
     stateVersion = lib.mkOption {

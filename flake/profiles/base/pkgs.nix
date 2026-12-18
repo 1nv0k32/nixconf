@@ -9,7 +9,7 @@ let
     name:
     pkgs.writeShellScriptBin name ''
       set -euo pipefail
-      exec ${lib.getExe pkgs.nix} run "git+${self.lib.remote}#${name}" -- "$@"
+      exec ${lib.getExe pkgs.nix} run --refresh "${self.lib.remote}#${name}" -- "$@"
     '';
   nixconf = mkCommand "nixconf";
   nixup = mkCommand "nixup";

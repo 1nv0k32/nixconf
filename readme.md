@@ -3,14 +3,14 @@
 ## Installation
 
 ```sh
-nixos-rebuild boot --impure --no-write-lock-file --flake "git+https://codeberg.org/1nv0k32/nixconf#HOST"
+nixos-rebuild boot --impure --no-write-lock-file --flake "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#HOST"
 ```
 
 ## nixos-anywhere
 
 ```sh
 nix-shell -p nixos-anywhere
-nixos-anywhere --build-on remote --flake "git+https://codeberg.org/1nv0k32/nixconf#HOST" root@HOST
+nixos-anywhere --build-on remote --flake "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#HOST" root@HOST
 ```
 
 ## Build for other hosts
@@ -20,7 +20,7 @@ nix build \
     --no-write-lock-file \
     --print-build-logs \
     --no-link \
-    "git+https://codeberg.org/1nv0k32/nixconf#nixosConfigurations.HOST.config.system.build.toplevel"
+    "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#nixosConfigurations.HOST.config.system.build.toplevel"
 ```
 
 ## Inputs
@@ -37,9 +37,9 @@ tack look              # show upstream drift without writing the lock
 ## Run devShells or pkgs
 
 ```sh
-nix develop "git+https://codeberg.org/1nv0k32/nixconf#SHELL"
+nix develop "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#SHELL"
 ```
 
 ```sh
-nix run "git+https://codeberg.org/1nv0k32/nixconf#PKG"
+nix run "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#PKG"
 ```
