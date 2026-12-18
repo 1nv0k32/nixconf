@@ -34,7 +34,8 @@
           PATH="${lib.makeBinPath [ pkgs.nix ]}:$PATH" \
             ${lib.getExe pkgs.pre-commit} run --all-files || continue
           if [ "$check" = true ]; then
-            ${lib.getExe pkgs.nix} flake check --all-systems
+            PATH="${lib.makeBinPath [ pkgs.nix ]}:$PATH" \
+              ${lib.getExe pkgs.rom} flake check --all-systems
           fi
           ${lib.getExe pkgs.git} --no-pager diff --cached
           WORK_BRANCH=$(${lib.getExe pkgs.git} branch --show-current)

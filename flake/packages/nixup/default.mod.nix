@@ -2,33 +2,39 @@
 {
   perSystem =
     { lib, pkgs, ... }:
+    let
+      rom = lib.getExe pkgs.rom;
+      rebuild = action: ''
+        sudo ${lib.getExe pkgs.nixos-rebuild} ${action} \
+          --impure \
+          --no-write-lock-file \
+          --print-build-logs \
+          --log-format internal-json \
+          --flake "git+${self.lib.remote}" \
+          2>&1 | ${rom}
+      '';
+    in
     {
       packages.nixup = pkgs.writeShellScriptBin "nixup" ''
         set -euo pipefail
 
         if [ $# -eq 0 ]; then
-          sudo ${lib.getExe pkgs.nixos-rebuild} switch \
-            --impure \
-            --no-write-lock-file \
-            --print-build-logs \
-            --flake "git+${self.lib.remote}"
+          ${rebuild "switch"}
           exit 0
         fi
         case "$1" in
           --boot)
-            sudo ${lib.getExe pkgs.nixos-rebuild} boot \
-              --impure \
-              --no-write-lock-file \
-              --print-build-logs \
-              --flake "git+${self.lib.remote}"
+            ${rebuild "boot"}
             ;;
           --target)
             [ $# -eq 2 ] || { echo "usage: nixup [--target HOST]" >&2; exit 1; }
-            ${lib.getExe pkgs.nix} build \
+            PATH="${lib.makeBinPath [ pkgs.nix ]}:$PATH" \
+              ${rom} build \
+              "git+${self.lib.remote}#nixosConfigurations.$2.config.system.build.toplevel" \
+              -- \
               --no-write-lock-file \
               --print-build-logs \
-              --no-link \
-              "git+${self.lib.remote}#nixosConfigurations.$2.config.system.build.toplevel"
+              --no-link
             ;;
           *)
             echo "usage: nixup [--boot | --target HOST]" >&2
