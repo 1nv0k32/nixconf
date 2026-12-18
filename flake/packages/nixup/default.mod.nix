@@ -4,8 +4,11 @@
     { lib, pkgs, ... }:
     let
       rom = lib.getExe pkgs.rom;
+      # Authenticate up front: with stderr piped into rom, sudo/PAM prompts
+      # (password, YubiKey touch, fingerprint) would be invisible.
       rebuild = action: ''
-        sudo ${lib.getExe pkgs.nixos-rebuild} ${action} \
+        sudo -v
+        sudo -n ${lib.getExe pkgs.nixos-rebuild} ${action} \
           --impure \
           --no-write-lock-file \
           --print-build-logs \
