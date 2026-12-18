@@ -8,7 +8,7 @@
     }:
     let
       user = "kiosk";
-      url = "http://ha.${config.networking.domain}";
+      url = "https://ha.nyxlan.net";
       browser = pkgs.writeShellScript "kiosk-browser" ''
         exec ${lib.getExe config.programs.firefox.finalPackage} --kiosk ${url}
       '';
