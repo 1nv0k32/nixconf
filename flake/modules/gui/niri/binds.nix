@@ -53,7 +53,7 @@ workspaceBinds
     "launcher"
   ];
   "Mod+Comma" = msg [ "settings-toggle" ];
-  "Mod+E" = spawn pkgs.nautilus [ ];
+  "Mod+E" = spawn pkgs.unstable.luciole [ ];
   "Mod+Escape" = msg [
     "panel-toggle"
     "session"

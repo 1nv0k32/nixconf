@@ -24,11 +24,9 @@ in
     enable = true;
     package = pkgs.unstable.noctalia;
     recommendedServices.enable = true;
-    systemd = {
-      enable = true;
-      # niri.service imports WAYLAND_DISPLAY and NIRI_SOCKET before it reports ready.
-      target = "niri.service";
-    };
+    # niri.service and umbriel.service publish their session environment before they report
+    # ready, and graphical-session.target waits for that.
+    systemd.enable = true;
   };
 
   services.udisks2.enable = true;

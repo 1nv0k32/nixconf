@@ -90,10 +90,6 @@ in
               { app-id = "^com\\.saivert\\.pwvucontrol$"; }
               { app-id = "^nm-connection-editor$"; }
               { app-id = "^floating\\."; }
-              {
-                app-id = "^org\\.gnome\\.Nautilus$";
-                title = "^(Properties|.* Properties)$";
-              }
             ];
             open-floating = true;
           }

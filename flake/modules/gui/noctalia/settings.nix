@@ -50,6 +50,7 @@ in
         "gtk4"
         "qt"
         "kcolorscheme"
+        "luciole"
       ];
     };
   };

@@ -9,7 +9,7 @@ let
       "x-scheme-handler/about"
       "x-scheme-handler/unknown"
     ];
-    "org.gnome.Nautilus.desktop" = [ "inode/directory" ];
+    "dev.noctalia.luciole.desktop" = [ "inode/directory" ];
     "code-url-handler.desktop" = [ "x-scheme-handler/vscode" ];
     "org.telegram.desktop.desktop" = [
       "x-scheme-handler/tg"
@@ -98,11 +98,16 @@ let
 in
 {
   environment.systemPackages = with pkgs; [
-    nautilus
+    unstable.luciole
     evince
     eog
     vlc
   ];
+
+  # Luciole's Trash and remote folders go through GVfs.
+  services.gvfs.enable = true;
+  # Provides Luciole's file chooser backend; each session's portal config selects it.
+  xdg.portal.extraPortals = [ pkgs.unstable.luciole ];
 
   xdg.mime = {
     enable = true;
