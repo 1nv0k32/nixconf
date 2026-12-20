@@ -71,6 +71,17 @@ workspaceBinds
   ];
   "Mod+Q" = "window-close";
   "Mod+Tab" = "overview-toggle";
+  "Alt+Tab" = msg [
+    "window-switcher"
+    "hold"
+    "workspace"
+  ];
+  "Alt+Shift+Tab" = msg [
+    "window-switcher"
+    "hold"
+    "workspace"
+    "reverse"
+  ];
   "Mod+Shift+Tab" = "window-focus-switch-floating";
   "Mod+Shift+Slash" = "cheatsheet-toggle";
   "Mod+P" = spawn pkgs.wdisplays [ ];

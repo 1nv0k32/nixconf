@@ -32,6 +32,7 @@ in
       open_near_click_session = true;
     };
     greeter_sync.auto_sync = true;
+    window_switcher.mru = true;
     keyboard_layout.custom_labels = {
       "English (US)" = "EN";
       Persian = "FA";
