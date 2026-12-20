@@ -17,7 +17,7 @@ in
     passwordless-sync-users = [ self.lib.user.name ];
     # greeter.toml outranks sync.toml, so appearance keys stay unset here to let sync apply.
     settings = {
-      session.default = "niri";
+      session.default = "umbriel";
       user.default = self.lib.user.name;
       cursor = {
         inherit (theme.cursor) theme size;
