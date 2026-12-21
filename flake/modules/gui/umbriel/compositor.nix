@@ -22,6 +22,16 @@ in
           focus_on_activate = true;
         };
 
+        # Umbriel keeps a closed laptop panel as a live output; logind only locks on lid close.
+        events =
+          let
+            umbriel = lib.getExe pkgs.unstable.umbriel;
+          in
+          {
+            lid_close = "${umbriel} msg output-disable eDP-1";
+            lid_open = "${umbriel} msg output-enable eDP-1";
+          };
+
         input = {
           cursor = {
             inherit (theme.cursor) theme size;
