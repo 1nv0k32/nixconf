@@ -14,6 +14,7 @@
         type = "ethernet";
         autoconnect = true;
       };
+      ethernet.auto-negotiate = true;
       ipv4.method = "auto";
       ipv6.method = "auto";
     };
