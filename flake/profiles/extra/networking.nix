@@ -8,5 +8,14 @@
       no-auto-default = "*";
       systemd-resolved = true;
     };
+    ensureProfiles.profiles.wired = {
+      connection = {
+        id = "Wired";
+        type = "ethernet";
+        autoconnect = true;
+      };
+      ipv4.method = "auto";
+      ipv6.method = "auto";
+    };
   };
 }
