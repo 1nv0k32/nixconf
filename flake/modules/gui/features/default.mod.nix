@@ -17,6 +17,7 @@
         ./flameshot.nix
         ./terminal.nix
         ./logitech.nix
+        ./pipewire.nix
       ];
 
       security.rtkit.enable = lib.mkDefault true;
@@ -25,17 +26,6 @@
       services = {
         flatpak.enable = true;
         passSecretService.enable = lib.mkDefault true;
-        pipewire = {
-          enable = true;
-          audio.enable = true;
-          alsa.enable = true;
-          pulse.enable = true;
-          wireplumber.extraConfig."11-bluetooth-policy" = {
-            "wireplumber.settings" = {
-              "bluetooth.autoswitch-to-headset-profile" = false;
-            };
-          };
-        };
       };
 
       hardware.graphics = {
