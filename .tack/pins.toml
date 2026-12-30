@@ -31,7 +31,7 @@ follows = { nixpkgs-lib = "nixpkgs" }
 url = "github:denful/import-tree"
 
 [inputs.wrapper-modules]
-url = "github:BirdeeHub/nix-wrapper-modules"
+url = "github:nix-community/nix-wrapper-modules"
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager/release-26.11"
