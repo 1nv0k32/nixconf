@@ -23,6 +23,17 @@ nix build \
     "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#nixosConfigurations.HOST.config.system.build.toplevel"
 ```
 
+## Binary cache
+
+The rpi5 and asahi kernels (`kernel-rpi5`, `kernel-asahi`) are built on GitHub
+Actions (`.github/workflows/kernels.yml`) and pushed to
+[1nv0k32.cachix.org](https://app.cachix.org/cache/1nv0k32). The GitHub mirror
+needs a `CACHIX_AUTH_TOKEN` repository secret with write access to the cache.
+
+```sh
+nix build --no-link "https://codeberg.org/1nv0k32/nixconf/archive/main.tar.gz#packages.aarch64-linux.kernel-rpi5"
+```
+
 ## Inputs
 
 Inputs are pinned with [tack](https://github.com/manic-systems/tack) in `.tack/`.

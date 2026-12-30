@@ -40,6 +40,8 @@
         tarball-ttl = 0;
         flake-registry = "";
         trusted-users = [ "@wheel" ];
+        substituters = [ "https://1nv0k32.cachix.org" ];
+        trusted-public-keys = [ "1nv0k32.cachix.org-1:E2eBk0yYFHYggLdzCTOk1NS9zQfc9UFjL0d4qu5rVwQ=" ];
         experimental-features = [
           "nix-command"
           "flakes"
