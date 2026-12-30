@@ -35,9 +35,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "a5d20db75388b5235c85bc60e58f153e71af21cf",
-    "narHash": "sha256-GNrCHNAc3zr0f6uY/gUCarJnKGi2HEIrlvcW0Z6hP6U=",
-    "lastModified": 1798570929
+    "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+    "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+    "lastModified": 1798603979
   },
   "nixarr": {
     "type": "github",
@@ -83,25 +83,25 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
-    "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
-    "lastModified": 1798433153
+    "rev": "2b3e32f383b898dd2d63f0133062d3f176925674",
+    "narHash": "sha256-AV/dLwfn0HGrHFC0+CuFF8jTvdygZOooMIMN8dcycwc=",
+    "lastModified": 1798525466
   },
   "nixpkgs-master": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "194fa5aec8f6e3e185bb45e8cac8b9d526d4b10d",
-    "narHash": "sha256-1wTLWVI/3g4DRctUwHWDqGNNQS5bO9a0BOJC6fZe+8E=",
-    "lastModified": 1798570713
+    "rev": "5f94d50ef45272ec58469993d51726cd9f976d7d",
+    "narHash": "sha256-Wx+jt0BvIGk4E+XR4EThSOTF54V8pW/Ud6CJMzgZsOg=",
+    "lastModified": 1798647357
   },
   "nixpkgs-old": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "505a3d0ea1cff0c36bfe65abd7497257969d9071",
-    "narHash": "sha256-e0jogXX42wvpUDI79vi/0GgBs1K/xAJu6daHdp/55ac=",
-    "lastModified": 1798352416
+    "rev": "404a3a3e461a61a380b1aea9655c4bf1012e4b01",
+    "narHash": "sha256-XiRp5S4htb6nDSnyiYu9oKUSKM9ab2x7zB8jEEf5zdw=",
+    "lastModified": 1798513766
   },
   "nixpkgs-test": {
     "type": "github",
@@ -115,9 +115,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
-    "lastModified": 1798465808
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937
   },
   "nixvim": {
     "type": "github",
