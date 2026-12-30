@@ -20,9 +20,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Codeberg's HTTPS git endpoint can time out (504), so all Codeberg access goes over SSH.
+      - name: Set up SSH for Codeberg
+        env:
+          CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
+        run: |
+          if [ -z "$CODEBERG_SSH_KEY" ]; then
+            echo "::error::The CODEBERG_SSH_KEY secret is not set."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$CODEBERG_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # https://docs.codeberg.org/security/ssh-fingerprint/
+          echo "codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB" > ~/.ssh/known_hosts
+
       # The GitHub mirror can lag behind Codeberg, so update Codeberg's main directly.
       - name: Clone from Codeberg
-        run: git clone --branch main "https://codeberg.org/${CODEBERG_REPO}.git" nixconf
+        run: |
+          for attempt in 1 2 3; do
+            git clone --branch main "git@codeberg.org:${CODEBERG_REPO}.git" nixconf && exit 0
+            rm -rf nixconf
+            echo "::warning::Clone attempt $attempt failed, retrying in 30s."
+            sleep 30
+          done
+          exit 1
 
       - uses: cachix/install-nix-action@v32
 
@@ -57,15 +79,7 @@ jobs:
       - name: Commit and push to Codeberg
         if: steps.diff.outputs.changed == 'true'
         working-directory: nixconf
-        env:
-          CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$CODEBERG_SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          # https://docs.codeberg.org/security/ssh-fingerprint/
-          echo "codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB" > ~/.ssh/known_hosts
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -75,8 +89,8 @@ jobs:
           cat "$RUNNER_TEMP/msg"
           git commit --quiet --file "$RUNNER_TEMP/msg" -- .tack
 
-          if ! git push "git@codeberg.org:${CODEBERG_REPO}.git" HEAD:main; then
-            remote=$(git ls-remote "https://codeberg.org/${CODEBERG_REPO}.git" refs/heads/main | cut -f1)
+          if ! git push origin HEAD:main; then
+            remote=$(git ls-remote origin refs/heads/main | cut -f1)
             if [ "$remote" != "$base" ]; then
               echo "::warning::Codeberg main moved during this run; the next run will update the pins again."
               exit 0
