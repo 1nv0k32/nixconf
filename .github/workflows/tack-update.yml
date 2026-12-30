@@ -1,0 +1,85 @@
+name: tack-update
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tack-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CODEBERG_REPO: 1nv0k32/nixconf
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The GitHub mirror can lag behind Codeberg, so update Codeberg's main directly.
+      - name: Clone from Codeberg
+        run: git clone --branch main "https://codeberg.org/${CODEBERG_REPO}.git" nixconf
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Update pins
+        working-directory: nixconf
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # shellcheck disable=SC2016 # the ${...} is Nix interpolation
+          nix shell --impure \
+            --expr '(import ./.tack).nixpkgs.legacyPackages.${builtins.currentSystem}.tack' \
+            --command tack update
+
+      - name: Check for changes
+        id: diff
+        working-directory: nixconf
+        run: |
+          if git diff --quiet -- .tack; then
+            echo "Pins are up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat -- .tack
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Hosts deploy straight from Codeberg's main, so never push pins that break evaluation.
+      - name: Evaluate all systems
+        if: steps.diff.outputs.changed == 'true'
+        working-directory: nixconf
+        run: nix flake check --all-systems --no-build
+
+      - name: Commit and push to Codeberg
+        if: steps.diff.outputs.changed == 'true'
+        working-directory: nixconf
+        env:
+          CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$CODEBERG_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # https://docs.codeberg.org/security/ssh-fingerprint/
+          echo "codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB" > ~/.ssh/known_hosts
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          base=$(git rev-parse HEAD)
+          git show HEAD:.tack/pins.lock.json > "$RUNNER_TEMP/old.lock.json"
+          .github/scripts/tack-commit-msg.sh "$RUNNER_TEMP/old.lock.json" .tack/pins.lock.json > "$RUNNER_TEMP/msg"
+          cat "$RUNNER_TEMP/msg"
+          git commit --quiet --file "$RUNNER_TEMP/msg" -- .tack
+
+          if ! git push "git@codeberg.org:${CODEBERG_REPO}.git" HEAD:main; then
+            remote=$(git ls-remote "https://codeberg.org/${CODEBERG_REPO}.git" refs/heads/main | cut -f1)
+            if [ "$remote" != "$base" ]; then
+              echo "::warning::Codeberg main moved during this run; the next run will update the pins again."
+              exit 0
+            fi
+            exit 1
+          fi

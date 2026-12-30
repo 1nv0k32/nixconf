@@ -25,6 +25,9 @@
         [ -f flake.nix ] && [ -f .tack/pins.toml ] || false
         cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel 2> /dev/null)"
 
+        # pick up pin updates pushed by CI before updating or committing locally
+        ${lib.getExe pkgs.git} pull --rebase --autostash
+
         if [ "$update" = true ]; then
           ${lib.getExe pkgs.tack} update
         fi
