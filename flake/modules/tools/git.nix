@@ -22,6 +22,8 @@ in
       push.autoSetupRemote = true;
       push.default = "current";
       rerere.enabled = true;
+      merge.conflictStyle = "zdiff3";
+      safe.bareRepository = "explicit";
       format.signoff = true;
       alias.fpush = "push --force-with-lease";
       alias.acommit = "commit --amend --no-edit --all";
