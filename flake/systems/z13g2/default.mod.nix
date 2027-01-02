@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  self,
   ...
 }:
 let
@@ -10,6 +11,9 @@ in
 {
   flake.nixosModules.z13g2 =
     { pkgs, ... }:
+    let
+      nudelta = self.packages.${pkgs.stdenv.hostPlatform.system}.nudelta;
+    in
     {
       imports = [
         inputs.nixos-hardware.nixosModules.lenovo-thinkpad-z13-gen2
@@ -26,12 +30,16 @@ in
       boot = {
         extraModprobeConfig = ''
           options kvm_amd nested=1
+          # NuPhy Air75 identifies as an Apple keyboard (05ac:024f); make F1-F12 the default.
+          options hid_apple fnmode=2
         '';
         binfmt.emulatedSystems = [
           "x86_64-windows"
           "aarch64-linux"
         ];
       };
+
+      environment.systemPackages = [ nudelta ];
 
       environment.variables = {
         "VDPAU_DRIVER" = "radeonsi";
@@ -44,6 +52,7 @@ in
           gui.enable = true;
         };
         fprintd.enable = true;
+        udev.packages = [ nudelta ];
         # Radeon 780M is gfx1103, which nixpkgs ROCm doesn't build kernels for; gfx1102 ones run on it.
         ollama = {
           rocmOverrideGfx = "11.0.2";
