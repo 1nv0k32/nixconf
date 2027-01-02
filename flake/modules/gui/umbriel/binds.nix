@@ -19,11 +19,11 @@ let
 
   volumeUp = msg [
     "volume-up"
-    "1"
+    "5"
   ];
   volumeDown = msg [
     "volume-down"
-    "1"
+    "5"
   ];
   mute = msg [ "volume-mute" ];
   micMute = msg [ "mic-mute" ];
